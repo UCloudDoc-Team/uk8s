@@ -49,7 +49,7 @@ kubectl apply -f https://docs.ucloud.cn/uk8s/yaml/cloudprovider/24.08.13.yml
 
 更新内容：
 
-- 增加创建loadBalancer 的 svc 时， 通过annotation指定创建lb的名称
+- 支持指定名称创建LB
 
 ### 更新版本：26.08.31
 
