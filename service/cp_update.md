@@ -42,6 +42,13 @@ kubectl apply -f https://docs.ucloud.cn/uk8s/yaml/cloudprovider/24.08.13.yml
 ```
 
 ## 2. 变更记录
+### 更新版本：26.12.02
+
+更新时间： 2026 年 12 月 02 日
+
+更新内容：
+
+- 支持指定名称创建LB
 
 ### 更新版本：26.08.31
 
