@@ -43,6 +43,15 @@ kubectl apply -f https://docs.ucloud.cn/uk8s/yaml/cloudprovider/24.08.13.yml
 
 ## 2. 变更记录
 
+### 更新版本：26.12.02
+
+更新时间： 2026 年 12 月 02 日
+
+更新内容：
+
+- 增加创建loadBalancer 的 svc 时， 通过annotation指定创建lb的名称
+
+
 ### 更新版本：26.08.31
 
 更新时间： 2026 年 08 月 31 日
