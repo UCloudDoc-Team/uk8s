@@ -154,70 +154,6 @@ spec:
     app: demo-app-2
 ```
 
-### 使用 Secret 配置 TLS 证书
-
-1. 首先需要创建一个 `kubernetes.io/tls` 类型的 Secret
-
-   ```shell
-   apiVersion: v1
-   kind: Secret
-   metadata:
-     name: demo-app-ingress
-   data:
-     tls.crt: "<base64 处理过后的证书>"
-     tls.key: "<base64 处理过后的私钥>"
-   type: kubernetes.io/tls
-   ```
-
-2. 在 Ingress 中引用 Secret，控制器会自动在 ALB 的证书管理中创建对应的证书并绑定到 ALB 中
-
-```yaml
----
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: demo-app-ingress
-  labels:
-    uk8s: ingress-test
-  annotations:
-    # LB 类型，outer 公网，inner 内网，默认公网，如果只使用内网 LB 请解除下面的注释
-    alb.ingress.kubernetes.io/load-balancer-type: 'outer'
-    # 监听端口
-    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS":443}]'
-    # 第一个为默认证书，多个使用逗号隔开，且默认证书不可从其他证书中切换
-  ingressClassName: alb
-  defaultBackend:
-    service:
-      name: demo-app-1-svc
-      port:
-        number: 80
-  rules:
-    - host: demo-app.example.com
-      http:
-        paths:
-          - path: /demo-app-1
-            pathType: Prefix
-            backend:
-              service:
-                name: demo-app-1-svc
-                port:
-                  number: 80
-          - path: /demo-app-2
-            pathType: Prefix
-            backend:
-              service:
-                name: demo-app-2-svc
-                port:
-                  number: 80
-  tls:
-    - hosts:
-      - test.com
-      secretName: demo-app-ingress
-    - hosts:
-      - example.com
-      secretName: demo-app-ingress2
-```
-
 ### Pod Readiness Gate
 
 UCloud ALB Ingress Controller 支持 [pod-readiness-gate](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-readiness-gate)，用于通知 Pod 已经注册到 ALB 中并可以正常接受流量。
@@ -359,13 +295,6 @@ spec:
                 name: demo-app-2-svc
                 port:
                   number: 80
-  #tls:
-  #  - hosts:
-  #    - test.com
-  #    secretName: demo-app-ingress
-  #  - hosts:
-  #    - example.com
-  #    secretName: demo-app-ingress2
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -442,24 +371,6 @@ spec:
       name: http
   selector:
     app: demo-app-2
----
-apiVersion: v1
-kind: Secret
-metadata:
-  name: demo-app-ingress
-data:
-  tls.crt: "<base64 处理过后的证书>"
-  tls.key: "<base64 处理过后的私钥>"
-type: kubernetes.io/tls
----
-apiVersion: v1
-kind: Secret
-metadata:
-  name: demo-app-ingress2
-data:
-  tls.crt: "<base64 处理过后的证书>"
-  tls.key: "<base64 处理过后的私钥>"
-type: kubernetes.io/tls
 ```
 
 ## 注解参数说明
