@@ -49,7 +49,7 @@ kubectl apply -f https://docs.ucloud.cn/uk8s/yaml/cloudprovider/24.08.13.yml
 
 更新内容：
 
-- 支持使用 Service 注解指定 NLB 网卡监听器的源IP透传策略
+- 支持指定 NLB 监听器的源IP透传策略
 
 ### 更新版本：26.12.02
 
