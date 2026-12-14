@@ -17,6 +17,17 @@
    3. 单节点升级时间过长（kubernetes 中节点 NotReady 持续 5 分钟后，Pod 将会飘到其他 Ready 节点上）
 6. 升级前请检查uk8s提供组件参数是否进行过手动调整，如果有调整，可能会造成升级失败或者升级成功组件参数被覆盖。
 
+### 关于升级到 UK8S 1.36版本特别说明
+
+1. 1.35版本 K8s kube-proxy 不再支持 ipvs 模式，因此需要将集群配置和节点的 kube-proxy 改为 iptables 或 nftables，集群的配置参考[kube-proxy模式选择](/uk8s/userguide/kubeproxy_mode.md)和[kube-proxy模式切换](/uk8s/userguide/kubeproxy_edit.md)，注意集群配置的修改只针对`新加节点`生效，已存在的则需要通过节点轮换的方式或手动在节点上修改 kube-proxy 的转发模式完成切换。
+
+2. 1.36版本需要节点为 cgroup v2，目前 UK8S 镜像只有 Rocky 10.1 和 Ubuntu 26.04 支持 cgroup v2，节点通过添加支持 cgroup v2 的镜像来完成切换，master 节点需要通过重装系统的方式完成，操作步骤如下：
+
+![重装master](/images/administercluster/reinstall_master1.png)
+
+![重装master](/images/administercluster/reinstall_master2.png)
+
+> **注意**：重装系统会清空该节点的系统盘数据，节点将以新镜像重新加入集群，期间集群可能出现短暂不稳定。master 节点请务必逐台重装：UK8S 的 ETCD 节点默认为 3 个，任意时刻只能有 1 台 master 处于重装状态，待其重新 Ready 后再操作下一台；操作前请确认 [ETCD 备份](/uk8s/administercluster/etcd_backup) 已开启。
 
 ## 升级操作
 
