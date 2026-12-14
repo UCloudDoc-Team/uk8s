@@ -34,6 +34,7 @@
 |service.beta.kubernetes.io/ucloud-load-balancer-quantity | 1 | alb和nlb付费时长，chargetype 为 dynamic 时无需填写 |
 |service.beta.kubernetes.io/ucloud-load-balancer-firewall-id | / | 在创建CLB时，绑定防火墙。默认不进行绑定 |
 |service.beta.kubernetes.io/ucloud-load-balancer-vserver-enable-direct-endpoint | false| 开启后alb/nlb后端直接使用pod ip，仅 25.07.23 版本之后支持,仅vpc-cni支持）|
+|service.beta.kubernetes.io/ucloud-load-balancer-vserver-forward-src-ip-method |None|NLB 监听器传递客户端源 IP 的方式。支持 none（不传递）、toa（使用 TOA）和 proxyproto（使用 PROXY Protocol）。取值不区分大小写，仅对 NLB 生效。<br>仅在 26.12.09 及以后 CloudProvider 版本中支持 |
 
 CloudProvider 版本查看及升级请参见：[CloudProvider 插件更新](/uk8s/service/cp_update)
 
