@@ -35,6 +35,7 @@
 |service.beta.kubernetes.io/ucloud-load-balancer-firewall-id | / | 在创建CLB时，绑定防火墙。默认不进行绑定 |
 |service.beta.kubernetes.io/ucloud-load-balancer-vserver-enable-direct-endpoint | false| 开启后alb/nlb后端直接使用pod ip，仅 25.07.23 版本之后支持,仅vpc-cni支持）|
 |service.beta.kubernetes.io/ucloud-load-balancer-vserver-forward-src-ip-method |None|NLB 监听器传递客户端源 IP 的方式。支持 none（不传递）、toa（使用 TOA）和 proxyproto（使用 PROXY Protocol）。取值不区分大小写，仅对 NLB 生效。<br>仅在 26.12.09 及以后 CloudProvider 版本中支持 |
+| service.beta.kubernetes.io/ucloud-load-balancer-security-groups | / | 安全组 ID，多个用英文逗号 `,` 分隔，按顺序决定优先级（第一个优先级最高），最多绑定5个。仅 ALB/NLB 创建时生效，用法请参见[ALB/NLB 安全组使用说明](/uk8s/service/lb_security_group)。 |
 
 CloudProvider 版本查看及升级请参见：[CloudProvider 插件更新](/uk8s/service/cp_update)
 
@@ -50,3 +51,14 @@ CloudProvider 版本查看及升级请参见：[CloudProvider 插件更新](/uk8
 | service.beta.kubernetes.io/ucloud-load-balancer-eip-chargetype       | month     | 付费模式，支持 month（按月付费）、year（按年付费）、dynamic（按时付费）。                |
 | service.beta.kubernetes.io/ucloud-load-balancer-eip-quantity         | 1         | 付费时长，chargetype 为 dynamic 时无需填写。                             |
 | service.beta.kubernetes.io/ucloud-load-balancer-eip-operator-name        | BGP/International         | 弹性IP线路，国际线路：International；BGP线路：Bgp；精品BGP：BGPPro；电信：Telecom。 默认值根据所处地域决定（华北（北京2）、上海、华南（广州）、华北（乌兰察布）为BGP，其他地域为International）<br>仅在 24.04.02 及以后 cloudprovider 版本中支持。                             |
+
+## 3. IPv6 双栈相关参数说明
+
+**注意：以下参数仅在创建 ALB/NLB 时生效，已有负载均衡不支持修改！！！**
+
+| 字段 | 默认值 | 说明 |
+| --- | --- | --- |
+| service.beta.kubernetes.io/ucloud-load-balancer-ip-version | ipv4 | 负载均衡的 IP 协议版本，枚举值为 ipv4 / dualstack。仅 ALB/NLB 创建时生效，已有负载均衡不支持切换；集群 Kubernetes 版本低于 1.21 时忽略 dualstack 并记录告警，按 ipv4 创建；CLB 配置该参数会被忽略并记录告警。双栈用法请参见[ALB/NLB 双栈 IPv6 使用说明](/uk8s/service/lb_ipv6_dualstack)。 |
+| service.beta.kubernetes.io/ucloud-load-balancer-ipv6-bandwidth | 2 | 双栈负载均衡的 IPv6 公网带宽，单位为 Mbps，取值范围 [1, 2000]，仅外网双栈负载均衡首次开通 IPv6 公网带宽时生效，开通后不支持修改。 |
+| service.beta.kubernetes.io/ucloud-load-balancer-ipv6-chargetype | dynamic | IPv6 公网带宽付费模式，枚举值为 dynamic（按时付费）、month（按月付费）、year（按年付费）。 |
+| service.beta.kubernetes.io/ucloud-load-balancer-ipv6-quantity | 1 | IPv6 公网带宽购买时长，chargetype 为 dynamic 时无需填写。 |
