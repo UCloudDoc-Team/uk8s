@@ -43,6 +43,15 @@ kubectl apply -f https://docs.ucloud.cn/uk8s/yaml/cloudprovider/24.08.13.yml
 
 ## 2. 变更记录
 
+### 更新版本：26.12.xx
+
+更新时间： 2026 年 12 月 xx 日
+
+更新内容：
+
+- ALB/NLB 支持安全组
+- ALB/NLB 支持IPv6
+
 ### 更新版本：26.12.09
 
 更新时间： 2026 年 12 月 15 日
