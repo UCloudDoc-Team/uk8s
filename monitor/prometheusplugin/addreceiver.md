@@ -110,7 +110,7 @@ spec:
       containers:
         - name: alertmanager-webhook
           # 替换image值:
-          # 企业微信机器人: uhub.service.ucloud.cn/uk8s/prometheus-webhook-wechat:v2.0.4
+          # 企业微信机器人: uhub.service.ucloud.cn/uk8s/prometheus-webhook-wechat:v2.0.5
           # 钉钉机器人: uhub.service.ucloud.cn/uk8s/prometheus-webhook-dingtalk:v2.0.0
           # 飞书机器人: uhub.service.ucloud.cn/uk8s/prometheus-webhook-feishu:v2.1.0
           image: xxx:xxx
