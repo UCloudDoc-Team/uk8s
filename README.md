@@ -70,6 +70,8 @@
     - [通过 ULB 访问 Service](/uk8s/service/internalservice)
     - [使用已有的 ULB](/uk8s/service/ulb_designation)
     - [ULB 参数说明](/uk8s/service/annotations)
+    - [ALB/NLB 双栈 IPv6 使用说明](/uk8s/service/lb_ipv6_dualstack)
+    - [ALB/NLB 安全组使用说明](/uk8s/service/lb_security_group)
     - [获取真实客户端 IP](/uk8s/service/getresourceip)
     - [集群 ULB 误删处理](/uk8s/troubleshooting/ulb_undelete)
     - [ULB 常见问题](/uk8s/troubleshooting/ulb)
