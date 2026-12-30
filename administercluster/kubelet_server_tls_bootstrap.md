@@ -102,7 +102,7 @@ spec:
       containers:
       - name: kubelet-csr-approver
         # image: postfinance/kubelet-csr-approver:v1.2.9 # 无法下载则使用uhub加速然后替换加速后的地址,下面为使用uk8s测试使用的镜像
-        image: uhub.service.ucloud.cn/uk8stest/kubelet-csr-approver:v1.2.9 
+        image: uhub.service.ucloud.cn/uk8s/kubelet-csr-approver:v1.2.9
         args:
         - -metrics-bind-address
         - ":8080"
