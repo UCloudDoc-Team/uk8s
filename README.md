@@ -35,6 +35,7 @@
   - [自定义 RBAC 权限](/uk8s/bestpractice/rbac_practice)
   - [API Server 审计功能](/uk8s/bestpractice/console_audit)
   - [手动开启 API Server 审计功能](/uk8s/bestpractice/apiserver_audit)
+  - [开启 kubelet serverTLSBootstrap](/uk8s/administercluster/)
 - 节点管理
   - [集群节点配置推荐](/uk8s/introduction/node_requirements)
   - [节点池](/uk8s/administercluster/node_group)
